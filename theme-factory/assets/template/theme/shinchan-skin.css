@@ -1,0 +1,577 @@
+/* =====================================================
+   WorkBuddy · Crayon Shin-chan Skin
+   卡通粗描边 + 春日部日常
+   ===================================================== */
+
+/* ---------- 1. Design Tokens ---------- */
+:root,
+body.light {
+  --shin-red:              #E23434;
+  --shin-red-hover:        #C42020;
+  --shin-red-active:       #A61818;
+  --shin-yellow:           #FFD54A;
+  --shin-yellow-soft:      #FFF3C4;
+  --shin-yellow-deep:      #E6B93A;
+  --shin-cream:            #FFFBEE;
+  --shin-cream-secondary:  #FFF7DC;
+  --shin-white:            #FFFFFF;
+  --shin-pink:             #FFB6C7;
+  --shin-pink-deep:        #E88BA0;
+  --shin-action-blue:      #1F5FBF;
+  --shin-action-blue-hover:#164A9E;
+  --shin-sky-blue:         #7EC8E3;
+  --shin-dino-green:       #8BC34A;
+  --shin-dino-green-deep:  #5A9E2F;
+  --shin-ink:              #1A1613;
+  --shin-shadow:           rgba(26, 22, 19, 0.9);
+  --shin-text:             #2B1F16;
+  --shin-text-secondary:   #6E5A48;
+  --shin-text-tertiary:    #9A8570;
+  --shin-border:           var(--shin-ink);
+  --shin-border-width:     2.5px;
+  --shin-radius:           14px;
+
+  /* ---- VSCode variables (WorkBuddy 底层继承的) ---- */
+  --vscode-editor-background: var(--shin-cream) !important;
+  --vscode-sideBar-background: var(--shin-cream-secondary) !important;
+  --vscode-editor-foreground: var(--shin-text) !important;
+  --vscode-foreground: var(--shin-text) !important;
+  --vscode-panel-background: var(--shin-cream) !important;
+  --vscode-input-background: var(--shin-white) !important;
+  --vscode-input-border: var(--shin-ink) !important;
+  --vscode-focusBorder: var(--shin-action-blue) !important;
+  --vscode-button-background: var(--shin-red) !important;
+  --vscode-button-foreground: var(--shin-white) !important;
+  --vscode-button-hoverBackground: var(--shin-red-hover) !important;
+  --vscode-list-activeSelectionBackground: var(--shin-yellow) !important;
+  --vscode-list-activeSelectionForeground: var(--shin-text) !important;
+  --vscode-list-hoverBackground: var(--shin-yellow-soft) !important;
+  --vscode-dropdown-background: var(--shin-white) !important;
+
+  /* ---- WorkBuddy 自有变量 ---- */
+  --wb-bg-primary:         var(--shin-cream) !important;
+  --wb-bg-secondary:       var(--shin-cream-secondary) !important;
+  --wb-bg-tertiary:        var(--shin-yellow-soft) !important;
+  --wb-bg-hover:           var(--shin-yellow-soft) !important;
+  --wb-bg-active:          var(--shin-yellow) !important;
+  --wb-sidebar-bg:         var(--shin-cream-secondary) !important;
+  --wb-bg-card-strong:     var(--shin-white) !important;
+  --wb-bg-pill-hover:      var(--shin-yellow-soft) !important;
+  --wb-bg-pill-active:     var(--shin-yellow) !important;
+  --wb-bg-pill-active-hover: var(--shin-yellow-deep) !important;
+  --wb-control-selected-bg: var(--shin-red) !important;
+  --wb-control-selected-bg-hover: var(--shin-red-hover) !important;
+  --wb-button-primary-bg:  var(--shin-red) !important;
+  --wb-button-primary-bg-hover: var(--shin-red-hover) !important;
+  --wb-button-primary-bg-active: var(--shin-red-active) !important;
+  --wb-quick-action-arrow-bg: var(--shin-white) !important;
+  --wb-quick-action-selected-bg: var(--shin-red) !important;
+  --wb-quick-action-selected-fg: var(--shin-white) !important;
+  --wb-quick-action-item-bg-hover: var(--shin-yellow-soft) !important;
+  --wb-quick-action-item-border-hover: var(--shin-ink) !important;
+  --wb-home-bg-primary:    var(--shin-cream) !important;
+  --wb-home-bg-secondary:  var(--shin-cream-secondary) !important;
+  --wb-home-composer-card-bg: var(--shin-white) !important;
+  --wb-home-input-slot-bg: var(--shin-white) !important;
+  --wb-text-primary:       var(--shin-text) !important;
+  --wb-text-strong:        var(--shin-text) !important;
+  --wb-text-medium:        var(--shin-text-secondary) !important;
+  --wb-text-secondary:     var(--shin-text-secondary) !important;
+  --wb-text-tertiary:      var(--shin-text-tertiary) !important;
+  --wb-color-text-primary: var(--shin-text) !important;
+  --wb-color-text-secondary: var(--shin-text-secondary) !important;
+  --wb-color-text-tertiary: var(--shin-text-tertiary) !important;
+  --wb-icon-primary:       var(--shin-ink) !important;
+  --wb-icon-secondary:     var(--shin-text-secondary) !important;
+  --wb-icon-muted:         var(--shin-text-tertiary) !important;
+  --wb-border-default:     var(--shin-ink) !important;
+  --wb-border-subtle:      var(--shin-yellow-deep) !important;
+  --wb-border-focus:       var(--shin-action-blue) !important;
+  --wb-accent:             var(--shin-red) !important;
+}
+
+/* ---------- 2. 基础字体 ---------- */
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  color: var(--shin-text) !important;
+}
+
+/* ---------- 3. 顶栏（红色渐变 + 白图标） ---------- */
+.conversation-list-topbar,
+.claw-agent-chat-topbar,
+.workbuddy-topbar,
+.teams-top-bar {
+  background: linear-gradient(180deg, var(--shin-red) 0%, var(--shin-red-hover) 100%) !important;
+  border-bottom: var(--shin-border-width) solid var(--shin-ink) !important;
+  color: var(--shin-white) !important;
+}
+/* 顶栏内所有文字 / icon 统一白色（覆盖 SVG 自带 fill / stroke 与子组件颜色） */
+.conversation-list-topbar *,
+.claw-agent-chat-topbar *,
+.workbuddy-topbar *,
+.teams-top-bar * {
+  color: var(--shin-white) !important;
+}
+.conversation-list-topbar svg,
+.claw-agent-chat-topbar svg,
+.workbuddy-topbar svg,
+.teams-top-bar svg {
+  fill: var(--shin-white) !important;
+}
+.conversation-list-topbar svg [fill],
+.claw-agent-chat-topbar svg [fill],
+.workbuddy-topbar svg [fill],
+.teams-top-bar svg [fill],
+.conversation-list-topbar svg [stroke],
+.claw-agent-chat-topbar svg [stroke],
+.workbuddy-topbar svg [stroke],
+.teams-top-bar svg [stroke] {
+  fill: var(--shin-white) !important;
+  stroke: var(--shin-white) !important;
+}
+
+/* 顶栏搜索框 / 输入框：文字保持深色（覆盖上面的 * { color: white } 通配，避免输入的字变成白色看不见） */
+.conversation-list-topbar input,
+.conversation-list-topbar textarea,
+.conversation-list-topbar [contenteditable="true"],
+.claw-agent-chat-topbar input,
+.claw-agent-chat-topbar textarea,
+.claw-agent-chat-topbar [contenteditable="true"],
+.workbuddy-topbar input,
+.workbuddy-topbar textarea,
+.workbuddy-topbar [contenteditable="true"],
+.teams-top-bar input,
+.teams-top-bar textarea,
+.teams-top-bar [contenteditable="true"] {
+  color: var(--shin-text) !important;
+  caret-color: var(--shin-text) !important;
+  -webkit-text-fill-color: var(--shin-text) !important;
+}
+.conversation-list-topbar input::placeholder,
+.conversation-list-topbar textarea::placeholder,
+.claw-agent-chat-topbar input::placeholder,
+.claw-agent-chat-topbar textarea::placeholder,
+.workbuddy-topbar input::placeholder,
+.workbuddy-topbar textarea::placeholder,
+.teams-top-bar input::placeholder,
+.teams-top-bar textarea::placeholder {
+  color: var(--shin-text-tertiary) !important;
+  -webkit-text-fill-color: var(--shin-text-tertiary) !important;
+  opacity: 1 !important;
+}
+
+/* 搜索对话内容框（.cb-chat-search）：浅色背景（--wb-bg-hover-light）上的文字/图标/计数
+   被上面的 * { color: white } 通配变白了，白字浅底看不见（之前只修了 input，漏了 icon/counter）。 */
+.workbuddy-topbar .cb-chat-search,
+.workbuddy-topbar .cb-chat-search * {
+  color: var(--shin-text) !important;
+  -webkit-text-fill-color: var(--shin-text) !important;
+}
+.workbuddy-topbar .cb-chat-search__icon,
+.workbuddy-topbar .cb-chat-search__counter {
+  color: var(--shin-text-secondary) !important;
+  -webkit-text-fill-color: var(--shin-text-secondary) !important;
+}
+.workbuddy-topbar .cb-chat-search svg {
+  fill: var(--shin-text-secondary) !important;
+}
+.workbuddy-topbar .cb-chat-search__input::placeholder {
+  color: var(--shin-text-tertiary) !important;
+  -webkit-text-fill-color: var(--shin-text-tertiary) !important;
+}
+
+/* 注：friends-row 已从侧边栏顶栏移到首页输入框下方（见第 9 段） */
+
+/* ---------- 4. 侧边栏 logo 行（左上角小新头像） ---------- */
+.conversation-list-logo-row {
+  min-height: 56px !important;
+  padding: 6px 10px !important;
+  border: var(--shin-border-width) solid var(--shin-ink) !important;
+  border-radius: var(--shin-radius) !important;
+  background: linear-gradient(135deg, var(--shin-yellow-soft), var(--shin-yellow)) !important;
+  box-shadow: 3px 3px 0 var(--shin-ink) !important;
+  margin: 8px !important;
+}
+.conversation-list-logo-row::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  background: url("./shinchan-logo.png") center top / contain no-repeat;
+}
+.conversation-list-logo .logo-workbuddy-icon {
+  display: none !important;
+}
+.conversation-list-logo .logo-workbuddy-title {
+  color: var(--shin-text) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- 5. 侧边栏 tab / 会话列表 ---------- */
+.conversation-list-tab-row {
+  border-radius: 8px !important;
+  transition: all 0.15s ease !important;
+}
+.conversation-list-tab-row.active,
+.conversation-list-tab-row[aria-selected="true"] {
+  background: var(--shin-yellow) !important;
+  border: 2px solid var(--shin-ink) !important;
+  box-shadow: 2px 2px 0 var(--shin-ink) !important;
+}
+.conversation-list-tab-row:hover:not(.active) {
+  background: var(--shin-pink) !important;
+}
+
+/* ---------- 6. 用户菜单区（左下） ---------- */
+.user-menu-trigger--workbuddy {
+  position: relative !important;
+}
+.user-menu-trigger-avatar-img {
+  display: none !important;
+}
+.user-menu-trigger-avatar {
+  width: 40px !important;
+  height: 40px !important;
+}
+.user-menu-trigger--workbuddy::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: url("./settings-decoration.png") center/contain no-repeat;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ---------- 7. 首页主区域背景 ---------- */
+.teams-container [data-view-id]:not([data-view-id="sidebar"]),
+.teams-main-content,
+.main-content,
+.main-content--chat,
+.main-content--welcome,
+.welcome,
+.welcome-container,
+.claw-agent-chat-pane,
+.wb-home-page,
+.wb-home-page__main-content {
+  background-color: var(--shin-cream) !important;
+}
+
+/* ---------- 8. 首页 header 主视觉（房子图代替原欢迎图） ---------- */
+.wb-home-header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 24px 24px 32px !important;
+  margin: 16px 16px 48px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 20px !important;
+  position: relative !important;
+  overflow: visible !important;
+  /* 隐藏原标题文字（"WorkBuddy — 校萌位"等），避免与房子图重叠 */
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  text-indent: -9999px !important;
+}
+.wb-home-header__image {
+  display: none !important;
+}
+.wb-home-header__title,
+.wb-home-header__subtitle,
+.wb-home-header__heading,
+.wb-home-header__slogan,
+.wb-home-header h1,
+.wb-home-header h2,
+.wb-home-header h3,
+.wb-home-header p,
+.wb-home-header > div:not(.shinchan-keep) {
+  display: none !important;
+}
+.wb-home-header::before {
+  content: "";
+  display: block;
+  width: min(680px, 90%);
+  aspect-ratio: 480 / 317;
+  background: url("./home-empty-illustration.png") center/contain no-repeat;
+  border: 3px solid var(--shin-ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--shin-ink);
+}
+
+/* ---------- 9. 首页输入框（重点：卡通粗描边） ---------- */
+.wb-home-composer,
+.wb-home-page,
+.wb-home-page__main-content,
+.wb-home-page__content,
+.wb-home-composer__input-slot {
+  overflow: visible !important;
+}
+
+.wb-home-composer__input-slot {
+  background: var(--shin-white) !important;
+  border: var(--shin-border-width) solid var(--shin-ink) !important;
+  border-radius: var(--shin-radius) !important;
+  box-shadow: 3px 3px 0 var(--shin-ink) !important;
+  transition: box-shadow 0.15s ease, transform 0.15s ease !important;
+  position: relative !important;
+}
+
+.wb-home-composer__input-slot:focus-within {
+  box-shadow: 3px 3px 0 var(--shin-ink), 0 0 0 3px var(--shin-action-blue) !important;
+}
+
+/* 输入框右上角小新+小白追跑贴图 */
+.wb-home-composer__input-slot::after {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: 12px;
+  width: 120px;
+  height: 120px;
+  background: url("./home-composer-decoration.png") bottom right / contain no-repeat;
+  z-index: 50;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--shin-ink));
+}
+
+/* 首页输入框下方的五人组装饰（friends-row，一字排开） */
+.wb-home-page .wb-home-composer {
+  position: relative !important;
+}
+.wb-home-page .wb-home-composer::after {
+  content: "";
+  display: block;
+  width: min(560px, 90%);
+  aspect-ratio: 476 / 167;
+  margin: 24px auto 0;
+  background: url("./friends-row.png") center/contain no-repeat;
+  filter: drop-shadow(3px 3px 0 var(--shin-ink));
+  pointer-events: none;
+}
+
+/* ---------- 10. 卡片 & 消息（卡通描边） ---------- */
+.conversation-agent-card {
+  background: var(--shin-white) !important;
+  border: var(--shin-border-width) solid var(--shin-ink) !important;
+  border-radius: var(--shin-radius) !important;
+  box-shadow: 3px 3px 0 var(--shin-ink) !important;
+}
+
+/* ---------- 11. 按钮基础样式 ---------- */
+button[class*="send"],
+button[class*="composer"],
+.wb-button--primary,
+button[class*="Primary"] {
+  background: var(--shin-red) !important;
+  color: var(--shin-white) !important;
+  border: 2px solid var(--shin-ink) !important;
+  border-radius: 12px !important;
+  box-shadow: 2px 2px 0 var(--shin-ink) !important;
+  font-weight: 700 !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease !important;
+}
+button[class*="send"]:hover,
+button[class*="composer"]:hover,
+.wb-button--primary:hover,
+button[class*="Primary"]:hover {
+  background: var(--shin-red-hover) !important;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shin-ink) !important;
+}
+button[class*="send"]:active,
+button[class*="composer"]:active,
+.wb-button--primary:active,
+button[class*="Primary"]:active {
+  background: var(--shin-red-active) !important;
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shin-ink) !important;
+}
+
+/* ---------- 12. 次要按钮 / 链接（动感超人蓝） ---------- */
+a {
+  color: var(--shin-action-blue) !important;
+  text-decoration-thickness: 2px !important;
+}
+a:hover {
+  color: var(--shin-action-blue-hover) !important;
+}
+button[class*="secondary"],
+button[class*="Secondary"] {
+  background: var(--shin-white) !important;
+  color: var(--shin-action-blue) !important;
+  border: 2px solid var(--shin-action-blue) !important;
+  border-radius: 12px !important;
+  box-shadow: 2px 2px 0 var(--shin-action-blue) !important;
+}
+
+/* ---------- 13. 成功 / 完成 tag（恐龙绿） ---------- */
+.status-completed,
+.status-success,
+.wb-badge--success,
+[class*="_status_"][data-status="completed"] {
+  color: var(--shin-dino-green-deep) !important;
+  background: color-mix(in srgb, var(--shin-dino-green) 20%, transparent) !important;
+  border: 1.5px solid var(--shin-dino-green-deep) !important;
+  border-radius: 6px !important;
+}
+
+/* ---------- 14. AI 选择题澄清态（boing-shinchan） ---------- */
+.ask-user-question--waiting {
+  position: relative !important;
+  overflow: visible !important;
+  padding-left: 100px !important;
+}
+.ask-user-question--waiting::before {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 80px;
+  background: url("./boing-shinchan.png") center/contain no-repeat;
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--shin-ink));
+}
+
+/* ---------- 16. 任务完成庆祝弹图 ---------- */
+.shinchan-celebration {
+  position: fixed;
+  right: 24px;
+  bottom: 80px;
+  width: 160px;
+  height: 160px;
+  background: url("./task-complete-celebration.png") center/contain no-repeat;
+  filter: drop-shadow(3px 3px 0 var(--shin-ink));
+  z-index: 9999;
+  pointer-events: none;
+  animation: shinchan-celebration-in 300ms ease-out;
+}
+.shinchan-celebration.shinchan-celebration--out {
+  animation: shinchan-celebration-out 500ms ease-in forwards;
+}
+@keyframes shinchan-celebration-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes shinchan-celebration-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-10px) scale(0.95); }
+}
+
+/* ---------- 17. 空对话思考小猪装饰（thinking-pig） ---------- */
+.conversation-list-empty::before,
+.wb-empty-state::before {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 24px auto 12px;
+  background: url("./thinking-pig.png") center/contain no-repeat;
+}
+
+/* ---------- 17b. 每个 session 输入框正上方的小猪（thinking-pig） ----------
+   .wb-home-composer__input-slot 在首页和每个 session 的输入框都存在，
+   一处规则覆盖全部对话。位置：输入框正上方左侧，与右上角的小新+小白追跑对称。 */
+.wb-home-composer__input-slot::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  left: 24px;
+  width: 80px;
+  height: 80px;
+  background: url("./thinking-pig.png") center/contain no-repeat;
+  z-index: 49;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--shin-ink));
+}
+
+/* ---------- 17b. 会话列表"正在生成"指示器（小新+小白追跑图） ----------
+   用 [data-conversation-id] 作锚点——这是会话列表项的数据属性，每个会话都有，100% 确定存在。
+   不碰原生 spinner（保留），只在其标题最右边覆盖小新图。
+   working 信号用 statusIconSpin（旋转 class）或 status-success（绿色 class）双保险，任一命中即显示。 */
+[data-conversation-id] {
+  position: relative !important;
+}
+[data-conversation-id]:has([class*="statusIconSpin"])::after,
+[data-conversation-id]:has([class*="status-success"])::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  background: url("./session-loading.png") center/contain no-repeat;
+  pointer-events: none;
+  animation: shinchan-run-bounce 0.9s ease-in-out infinite;
+  filter: drop-shadow(1px 1px 0 var(--shin-ink));
+  z-index: 6;
+}
+@keyframes shinchan-run-bounce {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50%      { transform: translateY(-58%) scale(1.12); }
+}
+
+/* 皮肤禁用时全部规则失效（由 JS 通过给 <body> 加 data-shinchan-disabled 生效） */
+body[data-shinchan-disabled] .conversation-list-logo-row::before,
+body[data-shinchan-disabled] .conversation-list-topbar::after,
+body[data-shinchan-disabled] .wb-home-composer__input-slot::after,
+body[data-shinchan-disabled] .wb-home-composer__input-slot::before,
+body[data-shinchan-disabled] .wb-home-header::after,
+body[data-shinchan-disabled] .ask-user-question--waiting::before,
+body[data-shinchan-disabled] .user-menu-trigger--workbuddy::after,
+body[data-shinchan-disabled] .conversation-list-empty::before,
+body[data-shinchan-disabled] .wb-empty-state::before {
+  display: none !important;
+}
+
+/* ---------- 19. 隐藏 WorkBuddy 原生机器猫吉祥物 ----------
+   首页输入框右上角的机器猫在 [class*="topRightSlotStandalone"] 里（CSS Module 编译后带 hash 后缀，
+   须用 *= 通配命中）。它是 <video> 动画，位置 top:-80px right:0，正好被我们的追跑图遮住一半。
+   准备中界面(workspace-preparing)也有一只，一并藏掉。 */
+.wb-home-composer__input-slot [class*="topRightSlotStandalone"] {
+  display: none !important;
+}
+.wb-home-composer__input-slot [class*="topRightSlotStandalone"] video {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+/* 准备中界面：隐藏机器猫 img，换成礼物小新 + 蹦跳+摇晃动效（模拟小新蹦蹦跳跳把工作送上来） */
+.workspace-preparing__icon img {
+  display: none !important;
+}
+.workspace-preparing__icon {
+  position: relative !important;
+  width: 125px !important;
+  height: 120px !important;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+.workspace-preparing__icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./gift-shinchan.png") center/contain no-repeat;
+  animation: shinchan-gift-bounce 1.2s ease-in-out infinite;
+  filter: drop-shadow(2px 2px 0 var(--shin-ink));
+}
+@keyframes shinchan-gift-bounce {
+  0%   { transform: translateY(0)    rotate(0deg); }
+  25%  { transform: translateY(-6px) rotate(-2deg); }
+  50%  { transform: translateY(0)    rotate(0deg); }
+  75%  { transform: translateY(-6px) rotate(2deg); }
+  100% { transform: translateY(0)    rotate(0deg); }
+}
